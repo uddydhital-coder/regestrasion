@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+</head>
+<body>
+
+<h2>Event Registration</h2>
+
+<label>Name:</label><br>
+<input type="text" id="name"><br><br>
+
+<label>Email:</label><br>
+<input type="text" id="email"><br><br>
+
+<label>Event:</label><br>
+<select id="event">
+    <option value="">Select an event</option>
+    <option value="Football game">Football game</option>
+    <option value="Gym">Gym</option>
+    <option value="UFC fight">UFC fight</option>
+</select><br><br>
+
+<button onclick="register()">Register</button>
+
+<p id="result"></p>
+
+<script>
+function register() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let event = document.getElementById("event").value;
+
+    if (!name || !email || !event) {
+        document.getElementById("result").innerText = "Please ensure you fill all the boxes!";
+        return;
+    }
+
+    document.getElementById("result").innerText =
+        "Registered Successfully!\nName: " + name +
+        "Email: " + email +
+        "Event: " + event;
+}
+</script>
+
+</body>
+</html>
